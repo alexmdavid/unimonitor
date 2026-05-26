@@ -1,0 +1,42 @@
+{{ define "login.html" }}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }} | UniMonitor</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body class="auth-page">
+    <div class="auth-card">
+        <h1>{{ .Title }}</h1>
+        {{ if .Flash }}
+        <div class="flash flash-{{ .Flash.Kind }}">{{ .Flash.Message }}</div>
+        {{ end }}
+        {{ if .ShowRegister }}
+        <form action="/register" method="post">
+            <input type="hidden" name="csrf_token" value="{{ .CSRFToken }}">
+            <label>Nombre</label>
+            <input type="text" name="nombre" autocomplete="name" required>
+            <label>Email</label>
+            <input type="email" name="email" autocomplete="email" required>
+            <label>Contraseña</label>
+            <input type="password" name="password" autocomplete="new-password" required>
+            <button class="btn btn-primary" type="submit">Registrarse</button>
+        </form>
+        <p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
+        {{ else }}
+        <form action="/login" method="post">
+            <input type="hidden" name="csrf_token" value="{{ .CSRFToken }}">
+            <label>Email</label>
+            <input type="email" name="email" autocomplete="username" required>
+            <label>Contraseña</label>
+            <input type="password" name="password" autocomplete="current-password" required>
+            <button class="btn btn-primary" type="submit">Ingresar</button>
+        </form>
+        <p>¿No tienes cuenta? <a href="/register">Regístrate</a></p>
+        {{ end }}
+    </div>
+</body>
+</html>
+{{ end }}

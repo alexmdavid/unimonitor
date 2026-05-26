@@ -1,0 +1,52 @@
+{{ define "sesiones.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "sesiones.content" }}
+<div class="card-grid">
+    <div class="card wide-card">
+        <h3>Sesiones</h3>
+        {{ if .Sesiones }}
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tema</th>
+                        <th>Modalidad</th>
+                        <th>Fecha propuesta</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range .Sesiones }}
+                    <tr>
+                        <td>{{ .Tema }}</td>
+                        <td>{{ .Modalidad }}</td>
+                        <td>{{ .FechaPropuesta.Format "02/01/2006 15:04" }}</td>
+                        <td><span class="badge badge-{{ .Estado }}">{{ .Estado }}</span></td>
+                        <td>
+                            <form action="/monitor/sesiones/{{ .ID }}/aceptar" method="post" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ $.CSRFToken }}">
+                                <button class="btn btn-sm btn-success" type="submit">Aceptar</button>
+                            </form>
+                            <form action="/monitor/sesiones/{{ .ID }}/rechazar" method="post" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ $.CSRFToken }}">
+                                <button class="btn btn-sm btn-danger" type="submit">Rechazar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </div>
+        {{ else }}
+        <div class="empty-state">
+            <div class="empty-state-icon">🎯</div>
+            <h4>No hay sesiones asignadas</h4>
+            <p>Cuando se asignen sesiones, aparecerán aquí para revisarlas y gestionarlas.</p>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

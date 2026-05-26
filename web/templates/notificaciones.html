@@ -1,0 +1,28 @@
+{{ define "notificaciones.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "notificaciones.content" }}
+<div class="card wide-card">
+    <h3>Notificaciones</h3>
+    {{ if .Notificaciones }}
+    <div class="notifications-list">
+        {{ range .Notificaciones }}
+        <div class="notification-item notification-{{ .Tipo }}">
+            <div class="notification-header">
+                <h4>{{ .Titulo }}</h4>
+                <small>{{ .CreatedAt.Format "02 Jan 2006 15:04" }}</small>
+            </div>
+            <p>{{ .Mensaje }}</p>
+        </div>
+        {{ end }}
+    </div>
+    {{ else }}
+    <div class="empty-state">
+        <div class="empty-state-icon">🔔</div>
+        <h4>No hay notificaciones recientes</h4>
+        <p>Revisa tus mensajes y alertas aquí cuando lleguen nuevas novedades.</p>
+    </div>
+    {{ end }}
+</div>
+{{ end }}

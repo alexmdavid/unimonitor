@@ -1,0 +1,101 @@
+{{ define "plazas.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "plazas.content" }}
+<div class="card-grid">
+    {{ if eq .Role "docente" }}
+    <div class="card">
+        <h3>Crear nueva plaza</h3>
+        <form action="/docente/plazas/nueva" method="post">
+            <input type="hidden" name="csrf_token" value="{{ .CSRFToken }}">
+            <label>Asignatura</label>
+            <input name="asignatura" required>
+            <label>Código</label>
+            <input name="codigo_asignatura">
+            <label>Periodo académico</label>
+            <input name="periodo_academico" required>
+            <label>Modalidad</label>
+            <select name="modalidad">
+                <option value="presencial">Presencial</option>
+                <option value="virtual">Virtual</option>
+                <option value="hibrido">Híbrido</option>
+            </select>
+            <label>Horario</label>
+            <input name="horario">
+            <label>Fecha de cierre</label>
+            <input type="date" name="fecha_cierre" required>
+            <label>Justificación</label>
+            <textarea name="justificacion"></textarea>
+            <label>Requisitos</label>
+            <textarea name="requisitos"></textarea>
+            <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+    </div>
+    {{ end }}
+
+    <div class="card wide-card">
+        <h3>Listado de plazas</h3>
+        {{ if eq .Role "admin" }}
+        <div class="alert alert-info">
+            En esta plataforma el rol administrativo revisa y aprueba plazas creadas por docentes.
+            No existe un formulario de creación para admin; los docentes generan las solicitudes.
+        </div>
+        {{ end }}
+        {{ if .Plazas }}
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Asignatura</th>
+                        <th>Periodo</th>
+                        <th>Modalidad</th>
+                        <th>Estado</th>
+                        <th>Postulantes</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range .Plazas }}
+                    <tr>
+                        <td>{{ .Asignatura }}</td>
+                        <td>{{ .PeriodoAcademico }}</td>
+                        <td>{{ .Modalidad }}</td>
+                        <td><span class="badge badge-{{ .Estado }}">{{ .Estado }}</span></td>
+                        <td>{{ .Postulantes }}</td>
+                        <td>
+                            {{ if eq $.Role "docente" }}
+                            <a class="btn btn-sm" href="/docente/plazas/{{ .ID }}/postulantes">Ver postulantes</a>
+                            {{ else if eq $.Role "estudiante" }}
+                            <form action="/estudiante/plazas/{{ .ID }}/postular" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ $.CSRFToken }}">
+                                <button class="btn btn-sm btn-primary" type="submit">Postular</button>
+                            </form>
+                            {{ else if eq $.Role "admin" }}
+                            <form action="/admin/plazas/{{ .ID }}/aprobar" method="post" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ $.CSRFToken }}">
+                                <input type="hidden" name="motivo" value="">
+                                <button class="btn btn-sm btn-success" type="submit">Aprobar</button>
+                            </form>
+                            <form action="/admin/plazas/{{ .ID }}/rechazar" method="post" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ $.CSRFToken }}">
+                                <input type="hidden" name="motivo" value="Rechazado por administración">
+                                <button class="btn btn-sm btn-danger" type="submit">Rechazar</button>
+                            </form>
+                            {{ end }}
+                        </td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </div>
+        {{ else }}
+        <div class="empty-state">
+            <div class="empty-state-icon">📘</div>
+            <h4>No hay plazas disponibles todavía</h4>
+            <p>Cuando se publiquen plazas, verás aquí el listado con sus estados y acciones disponibles.</p>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

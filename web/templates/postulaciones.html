@@ -1,0 +1,89 @@
+{{ define "postulaciones.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "postulaciones.content" }}
+<div class="card-grid">
+    {{ if .Plaza }}
+    <!-- Vista de Postulantes (para docentes) -->
+    <div class="card wide-card">
+        <h3>Postulantes para {{ .Plaza.Asignatura }}</h3>
+        {{ if .Postulaciones }}
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Estado</th>
+                        <th>Observaciones</th>
+                        <th>Avance</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range .Postulaciones }}
+                    <tr>
+                        <td>{{ .EstudianteID }}</td>
+                        <td><span class="badge badge-{{ .Estado }}">{{ .Estado }}</span></td>
+                        <td>{{ .Observaciones }}</td>
+                        <td>{{ .Progreso }}%</td>
+                        <td>
+                            {{ if eq .Estado "en_evaluacion" }}
+                            <form action="/docente/plazas/{{ $.Plaza.ID }}/seleccionar" method="post" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="{{ $.CSRFToken }}">
+                                <input type="hidden" name="postulacion_id" value="{{ .ID }}">
+                                <button class="btn btn-sm btn-success" type="submit">Seleccionar</button>
+                            </form>
+                            {{ end }}
+                        </td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </div>
+        {{ else }}
+        <div class="empty-state">
+            <div class="empty-state-icon">👥</div>
+            <h4>No hay postulantes aún</h4>
+            <p>Cuando los estudiantes se postúlen, aquí verás sus perfiles.</p>
+        </div>
+        {{ end }}
+    </div>
+    {{ else }}
+    <!-- Vista de Mis Postulaciones (para estudiantes) -->
+    <div class="card wide-card">
+        <h3>Mis postulaciones</h3>
+        {{ if .Postulaciones }}
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Plaza</th>
+                        <th>Estado</th>
+                        <th>Avance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range .Postulaciones }}
+                    <tr>
+                        <td>{{ .ID }}</td>
+                        <td>{{ .PlazaID }}</td>
+                        <td><span class="badge badge-{{ .Estado }}">{{ .Estado }}</span></td>
+                        <td>{{ .Progreso }}%</td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </div>
+        {{ else }}
+        <div class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <h4>No tienes postulaciones aún</h4>
+            <p>Cuando postules a una plaza, aquí verás su estado y avance.</p>
+        </div>
+        {{ end }}
+    </div>
+    {{ end }}
+</div>
+{{ end }}

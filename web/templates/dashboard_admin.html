@@ -1,0 +1,72 @@
+{{ define "dashboard_admin.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "dashboard_admin.content" }}
+<div class="card-grid">
+    <div class="card wide-card">
+        <h3>Panel administrativo</h3>
+        <p>Las plazas son creadas por docentes. Tu rol administrativo revisa, aprueba o rechaza las solicitudes para publicarlas.</p>
+        <div class="info-box">{{ .InfoMessage }}</div>
+    </div>
+
+    <div class="card">
+        <h4>Total de plazas</h4>
+        <strong>{{ .Total }}</strong>
+    </div>
+    <div class="card">
+        <h4>Pendientes</h4>
+        <strong>{{ .Pendientes }}</strong>
+    </div>
+    <div class="card">
+        <h4>Aprobadas</h4>
+        <strong>{{ .Aprobadas }}</strong>
+    </div>
+    <div class="card">
+        <h4>Rechazadas</h4>
+        <strong>{{ .Rechazadas }}</strong>
+    </div>
+    <div class="card">
+        <h4>Publicadas</h4>
+        <strong>{{ .Publicadas }}</strong>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Últimas plazas</h3>
+    {{ if .Plazas }}
+    <div class="table-shell">
+        <table>
+            <thead>
+                <tr>
+                    <th>Asignatura</th>
+                    <th>Periodo</th>
+                    <th>Estado</th>
+                    <th>Docente</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ range .Plazas }}
+                <tr>
+                    <td>{{ .Asignatura }}</td>
+                    <td>{{ .PeriodoAcademico }}</td>
+                    <td><span class="badge badge-{{ .Estado }}">{{ .Estado }}</span></td>
+                    <td>{{ .NombreDocente }}</td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+    {{ else }}
+    <div class="empty-state">
+        <div class="empty-state-icon">📄</div>
+        <h4>No hay plazas registradas</h4>
+        <p>Cuando los docentes creen una plaza, aparecerá aquí para que puedas aprobarla o rechazarla.</p>
+    </div>
+    {{ end }}
+</div>
+
+<div class="card">
+    <a href="/admin/plazas" class="btn btn-primary">Ir a gestión de plazas</a>
+</div>
+{{ end }}

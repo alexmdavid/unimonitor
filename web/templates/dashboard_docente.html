@@ -1,0 +1,40 @@
+{{ define "dashboard_docente.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "dashboard_docente.content" }}
+<div class="card-grid">
+    <div class="card">
+        <h3>Solicitudes Pendientes</h3>
+        <div class="metric">
+            <span class="metric-value">{{ .Pendientes }}</span>
+            <span class="metric-label">plazas pendientes</span>
+        </div>
+        <a href="/docente/plazas" class="btn btn-primary btn-block">Ver plazas</a>
+    </div>
+    <div class="card">
+        <h3>Plazas Aprobadas</h3>
+        <div class="metric">
+            <span class="metric-value">{{ .Aprobadas }}</span>
+            <span class="metric-label">plazas activas</span>
+        </div>
+        <a href="/docente/plazas" class="btn btn-primary btn-block">Gestionar</a>
+    </div>
+    <div class="card">
+        <h3>Postulantes</h3>
+        <div class="metric">
+            <span class="metric-value">{{ .Postulantes }}</span>
+            <span class="metric-label">estudiantes postulados</span>
+        </div>
+        <a href="/docente/plazas" class="btn btn-primary btn-block">Revisar</a>
+    </div>
+    <div class="card">
+        <h3>Sesiones Próximas</h3>
+        <div class="metric">
+            <span class="metric-value">0</span>
+            <span class="metric-label">sesiones agendadas</span>
+        </div>
+        <a href="/docente/calendario" class="btn btn-primary btn-block">Ver calendario</a>
+    </div>
+</div>
+{{ end }}

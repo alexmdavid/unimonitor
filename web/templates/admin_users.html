@@ -1,0 +1,67 @@
+{{ define "admin_users.html" }}
+{{ template "base" . }}
+{{ end }}
+
+{{ define "admin_users.content" }}
+<div class="card-grid">
+    <div class="card wide-card">
+        <h3>Usuarios del sistema</h3>
+        <p>Desde aquí puedes crear docentes, estudiantes, monitores o personal administrativo.</p>
+    </div>
+
+    <div class="card">
+        <h4>Crear nuevo usuario</h4>
+        <form action="/admin/usuarios/nuevo" method="post">
+            <input type="hidden" name="csrf_token" value="{{ .CSRFToken }}">
+            <label>Nombre completo</label>
+            <input name="nombre" required>
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+            <label>Rol</label>
+            <select name="rol" required>
+                <option value="docente">Docente</option>
+                <option value="estudiante">Estudiante</option>
+                <option value="monitor">Monitor</option>
+                <option value="admin">Administrativo</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Crear usuario</button>
+        </form>
+    </div>
+
+    <div class="card wide-card">
+        <h3>Listado de usuarios</h3>
+        {{ if .Users }}
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range .Users }}
+                    <tr>
+                        <td>{{ .ID }}</td>
+                        <td>{{ .Nombre }}</td>
+                        <td>{{ .Email }}</td>
+                        <td><span class="badge badge-{{ .Rol }}">{{ .Rol }}</span></td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </div>
+        {{ else }}
+        <div class="empty-state">
+            <div class="empty-state-icon">👥</div>
+            <h4>No hay usuarios registrados</h4>
+            <p>Crea usuarios de prueba desde el formulario para docentes, estudiantes y monitores.</p>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}
